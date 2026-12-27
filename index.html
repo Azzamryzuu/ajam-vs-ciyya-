@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJAM VS CIYYAA 🔥</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle, #691414, #210707 60%, #050505);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 23px;
+  text-align: center;
+  background: rgba(10,0,0,.93);
+  border: 2px solid #ff2929;
+  box-shadow: 0 0 35px #ff0000;
+  border-radius: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.warning {
+  color: #ff3535;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #ff2929;
+  font-size: 35px;
+  font-weight: 900;
+  text-shadow: 0 0 20px red;
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: #ff6868;
+  margin: 25px 0;
+}
+
+p {
+  color: #eee;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+button {
+  background: #c00000;
+  color: white;
+  padding: 15px 25px;
+  border: 1px solid red;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: red;
+  box-shadow: 0 0 25px red;
+}
+
+#mission, #ending {
+  display: none;
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,100% {transform:translateX(0);}
+  25% {transform:translateX(-3px);}
+  75% {transform:translateX(3px);}
+}
+
+.card:hover {
+  animation: shake .2s;
+}
+
+.line {
+  height: 2px;
+  background: #a90000;
+  margin: 25px 0;
+}
+
+.fire {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 5s linear forwards;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 30px;
+  color: #a66;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="warning">
+CLASSIFIED // AJAM PRODUCTION
+</div>
+
+<div id="opening">
+
+<h1>AJAM<br>VS<br>CIYYAA</h1>
+
+<p>THE FINAL SHOWDOWN 🔥</p>
+
+<p>
+Satu cerita, dua karakter,
+dan sebuah pertandingan yang
+tidak akan terlupakan.
+</p>
+
+<button onclick="openMission()">
+START THE SHOW
+</button>
+
+</div>
+
+<div id="mission">
+
+<div class="warning">ROUND 01 // BEGIN</div>
+
+<h1>HEY CIYYAA!</h1>
+
+<p>
+Akhirnya kita bertemu lagi
+dalam sebuah cerita penuh drama!
+</p>
+
+<p>
+Jangan sampai kalah mental,
+karena pertandingan hari ini
+akan menjadi legenda!
+</p>
+
+<div class="line"></div>
+
+<h2>THE CHALLENGE</h2>
+
+<p>
+AJAM VS CIYYAA
+<br>
+NO DRAMA, JUST ACTION!
+</p>
+
+<p>
+Siapkan mental, keberanian,
+dan semangatmu!
+</p>
+
+<button onclick="showEnding()">
+FINAL ROUND 🔥
+</button>
+
+</div>
+
+<div id="ending">
+
+<div class="warning">MISSION FINISHED</div>
+
+<h1>GAME OVER?</h1>
+
+<p>
+Pertandingan selesai.
+Tapi cerita Ajam dan Ciyyaa
+belum tentu berakhir di sini.
+</p>
+
+<h2>WINNER: TBD 🏆</h2>
+
+<p>
+TO BE CONTINUED...
+</p>
+
+<button onclick="location.reload()">
+PLAY AGAIN
+</button>
+
+</div>
+
+<div class="footer">
+DIRECTED BY AJAM // 2026
+</div>
+
+</div>
+
+<script>
+function openMission() {
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("mission").style.display = "block";
+}
+
+function showEnding() {
+  document.getElementById("mission").style.display = "none";
+  document.getElementById("ending").style.display = "block";
+}
+
+function createFire() {
+  const fire = document.createElement("div");
+  fire.className = "fire";
+  fire.innerHTML = ["🔥","💥","⚡"][Math.floor(Math.random()*3)];
+  fire.style.left = Math.random()*100 + "vw";
+  fire.style.fontSize = (15+Math.random()*25)+"px";
+  fire.style.animationDuration = (3+Math.random()*4)+"s";
+
+  document.body.appendChild(fire);
+
+  setTimeout(() => fire.remove(), 7000);
+}
+
+setInterval(createFire, 450);
+</script>
+
+</body>
+</html>
